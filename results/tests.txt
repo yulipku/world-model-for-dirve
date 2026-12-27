@@ -1,0 +1,21 @@
+test_label_rejection (test_bridges.Bridges.test_label_rejection) ... ok
+test_projection_and_round_trip (test_bridges.Bridges.test_projection_and_round_trip) ... ok
+test_visual_feedback_delay (test_bridges.Bridges.test_visual_feedback_delay) ... ok
+test_accuracy (test_core.Core.test_accuracy) ... ok
+test_closed_loop_callback (test_core.Core.test_closed_loop_callback) ... ok
+test_ego_intervention_reaches_rear (test_core.Core.test_ego_intervention_reaches_rear) ... ok
+test_failure_case (test_core.Core.test_failure_case) ... ok
+test_fit_and_reload (test_core.Core.test_fit_and_reload) ... ok
+test_nonfinite_file (test_core.Core.test_nonfinite_file) ... ok
+test_obb_and_edge (test_core.Core.test_obb_and_edge) ... ok
+test_reproducible_and_distinct (test_core.Core.test_reproducible_and_distinct) ... ok
+test_rollout_error (test_core.Core.test_rollout_error) ... ok
+test_scenarios_and_terminal (test_core.Core.test_scenarios_and_terminal) ... ok
+test_state_isolation_and_action (test_core.Core.test_state_isolation_and_action) ... ok
+test_steering_clamp_and_stop (test_core.Core.test_steering_clamp_and_stop) ... ok
+test_ttc (test_core.Core.test_ttc) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.093s
+
+OK

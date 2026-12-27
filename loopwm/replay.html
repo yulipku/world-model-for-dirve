@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drive Loop · 双策略回放</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:32px 4vw;background:#f2f5f4;color:#152d3c;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,.bar,.stat{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(21px,4vw,32px);margin:3px 0 13px;letter-spacing:-.03em}
+small{color:#436376;letter-spacing:.09em;font-weight:650}button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid #ccd7d7;padding:7px 16px;background:white;border-radius:8px}
+button{background:#164e59;border-color:#164e59;color:white}section{background:white;border:1px solid #d9e3e4;padding:14px 18px;margin-bottom:14px;border-radius:13px}nav{margin:8px 0 20px}
+canvas{width:100%;display:block;border-radius:6px}.bar{justify-content:space-between;margin-bottom:10px}.stat{font-variant-numeric:tabular-nums;gap:12px;font-size:14px}
+input{flex:1;min-width:96px;accent-color:#14796f}aside{color:#526e77;font-size:14px}output{font:600 15px monospace;color:#12736c}em{color:#b24523;font-style:normal}strong{font-size:17px}
+</style><header><div><small>DRIVE LOOP　 /　 01　　SYNTHETIC</small><h1>同一场景，两条驾驶轨迹</h1></div>
+<select id="scene" aria-label="场景"><option value="brake">前车急刹</option><option value="cut_in">邻车切入</option><option value="stopped">静止车辆</option><option value="crossing">行人横穿</option><option value="clear">畅通道路</option></select></header>
+<nav><button id="play">播放</button><button id="reset">重置</button><input id="time" aria-label="时间轴" type="range" min="0" max="100" value="0"><output id="stamp"></output></nav>
+<section><div class="bar"><strong>滚动规划　MPC</strong><div class="stat" id="m"></div></div><canvas width="1200" height="185" id="ma"></canvas></section>
+<section><div class="bar"><strong>恒速巡航　Cruise</strong><div class="stat" id="c"></div></div><canvas width="1200" height="185" id="ca"></canvas></section>
+<section><div class="bar"><strong>自车速度　m/s</strong><span style="color:#09796d">━ 滚动规划　<span style="color:#bd582b">━ 恒速巡航</span></span></div><canvas width="1200" height="176" id="chart"></canvas></section>
+<aside>俯视图中车辆向右行驶，每段虚线和间隔合计 6 米。青绿色为自车，浅蓝色为其他车辆，黄色为行人。图随自车平移，碰撞后对应画面停在终止帧。TTC 仅计算横向已重叠且正在接近的前方目标。合成场景，随机种子 0。</aside>
+<script>
+const data=__DEMOS__, get=id=>document.getElementById(id), time=get('time'), scene=get('scene');
+let timer;
+function panel(ep,id,k){
+ const fr=ep.frames[Math.min(k,ep.frames.length-1)],d=fr.state,e=d[0],g=get(id+'a').getContext('2d');
+ const x=a=>385+(a-e[0])*14, y=b=>115-b*14;
+ g.fillStyle='#152e3d';g.fillRect(0,0,1200,185);
+ g.fillStyle='#304b5b';g.fillRect(0,y(5.4),1200,7.2*14);
+ g.strokeStyle='#c2d5db';g.lineWidth=2;
+ for(const j of [-1.8,5.4,1.8]){g.setLineDash(j==1.8?[42,42]:[]);g.lineDashOffset=-x(0);g.beginPath();g.moveTo(0,y(j));g.lineTo(1200,y(j));g.stroke()}
+ g.setLineDash([]);
+ d.forEach((s,i)=>{const [a,b]=ep.half[i].map(q=>q*14);g.save();g.translate(x(s[0]),y(s[1]));g.rotate(-s[5]);
+ g.fillStyle=fr.collision.length&&(i===0||fr.collision.includes(i))?'#fa724d':i===0?'#32dac2':ep.roles[i]==='walker'?'#ffcc60':'#a7cbee';
+ g.beginPath();g.roundRect(-a,-b,2*a,2*b,Math.min(5,b));g.fill();
+ if(a>10){g.fillStyle='#254657';g.fillRect(.15*a,-b*.82,.35*a,b*1.64);g.fillRect(-.71*a,-b*.82,.16*a,b*1.64)}
+ g.restore()});
+ get(id).innerHTML='<b>'+e[2].toFixed(1)+' m/s</b>　行驶 '+e[0].toFixed(1)+' m　TTC '+(fr.ttc==null?'—':fr.ttc.toFixed(2)+' s')+(fr.collision.length?'<em>碰撞 '+fr.t.toFixed(1)+' s</em>':fr.offroad?'<em>驶出道路</em>':'');
+}
+function draw(){
+ const d=data[scene.value],k=Number(time.value);
+ get('stamp').value=(k/10).toFixed(1)+' s';panel(d.mpc,'m',k);panel(d.cruise,'c',k);
+ const g=get('chart').getContext('2d'),x=t=>52+111*t,y=v=>144-v*6.3;
+ g.clearRect(0,0,1200,176);g.font='16px system-ui';g.fillStyle='#53737b';
+ for(const v of [0,5,10,15,20]){g.fillText(v,10,y(v)+5);g.fillStyle='#dbe7e8';g.fillRect(52,y(v),1110,1);g.fillStyle='#53737b'}
+ for(let t=0;t<=10;t+=2)g.fillText(t+'s',x(t)-8,170);
+ for(const [ep,color] of [[d.cruise,'#cc6a39'],[d.mpc,'#00897d']]){g.beginPath();g.strokeStyle=color;g.lineWidth=4;ep.frames.forEach(f=>g.lineTo(x(f.t),y(f.state[0][2])));g.stroke()}
+ g.fillStyle='#142c3b';g.fillRect(x(k/10),8,2,142)
+}
+function stop(){clearInterval(timer);timer=null;get('play').textContent='播放'}
+get('play').onclick=()=>{if(timer){stop();return}if(+time.value>=100)time.value=0;get('play').textContent='暂停';timer=setInterval(()=>{time.value=+time.value+1;draw();if(+time.value>=100)stop()},100)};
+scene.onchange=get('reset').onclick=()=>{stop();time.value=0;draw()};time.oninput=draw;draw()
+</script></html>

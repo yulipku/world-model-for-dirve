@@ -1,0 +1,129 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "os": "win32",
+  "weights_sha256": "a1fcf424d0a2ee6b815b7571e5374991dcd9c82df44a01e28fdd98ee87af7478",
+  "seeds": 20,
+  "dt": 0.1,
+  "max_steps": 100,
+  "policies": {
+    "clear": {
+      "mpc": {
+        "n": 20,
+        "collisions": 0,
+        "offroad": 0,
+        "mean_progress_m": 141.0861835,
+        "mean_jerk_rms": 0.0,
+        "low_ttc_episodes": 0
+      },
+      "cruise": {
+        "n": 20,
+        "collisions": 0,
+        "offroad": 0,
+        "mean_progress_m": 141.0861835,
+        "mean_jerk_rms": 0.0,
+        "low_ttc_episodes": 0
+      }
+    },
+    "brake": {
+      "mpc": {
+        "n": 20,
+        "collisions": 0,
+        "offroad": 0,
+        "mean_progress_m": 75.45298,
+        "mean_jerk_rms": 4.0146524999999995,
+        "low_ttc_episodes": 20
+      },
+      "cruise": {
+        "n": 20,
+        "collisions": 20,
+        "offroad": 0,
+        "mean_progress_m": 64.8706655,
+        "mean_jerk_rms": 0.0,
+        "low_ttc_episodes": 20
+      }
+    },
+    "cut_in": {
+      "mpc": {
+        "n": 20,
+        "collisions": 0,
+        "offroad": 0,
+        "mean_progress_m": 123.06072849999998,
+        "mean_jerk_rms": 7.230467999999999,
+        "low_ttc_episodes": 0
+      },
+      "cruise": {
+        "n": 20,
+        "collisions": 20,
+        "offroad": 0,
+        "mean_progress_m": 61.9290405,
+        "mean_jerk_rms": 0.0,
+        "low_ttc_episodes": 20
+      }
+    },
+    "stopped": {
+      "mpc": {
+        "n": 20,
+        "collisions": 0,
+        "offroad": 0,
+        "mean_progress_m": 40.436834,
+        "mean_jerk_rms": 5.3154965,
+        "low_ttc_episodes": 20
+      },
+      "cruise": {
+        "n": 20,
+        "collisions": 20,
+        "offroad": 0,
+        "mean_progress_m": 42.57468899999999,
+        "mean_jerk_rms": 0.0,
+        "low_ttc_episodes": 20
+      }
+    },
+    "crossing": {
+      "mpc": {
+        "n": 20,
+        "collisions": 0,
+        "offroad": 0,
+        "mean_progress_m": 103.915228,
+        "mean_jerk_rms": 4.992351000000001,
+        "low_ttc_episodes": 20
+      },
+      "cruise": {
+        "n": 20,
+        "collisions": 20,
+        "offroad": 0,
+        "mean_progress_m": 38.340482,
+        "mean_jerk_rms": 0.0,
+        "low_ttc_episodes": 20
+      }
+    },
+    "all": {
+      "mpc": {
+        "n": 100,
+        "collisions": 0,
+        "offroad": 0,
+        "mean_progress_m": 96.79039080000001,
+        "mean_jerk_rms": 4.3105936,
+        "low_ttc_episodes": 60
+      },
+      "cruise": {
+        "n": 100,
+        "collisions": 80,
+        "offroad": 0,
+        "mean_progress_m": 69.7602121,
+        "mean_jerk_rms": 0.0,
+        "low_ttc_episodes": 80
+      }
+    }
+  },
+  "fidelity_3s": {
+    "learned": {
+      "ade": 0.10984068431543705,
+      "fde": 0.28990498545042964
+    },
+    "zero_response": {
+      "ade": 0.9790541281196158,
+      "fde": 2.73312815742299
+    }
+  }
+}
