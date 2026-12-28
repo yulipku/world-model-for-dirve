@@ -1,0 +1,52 @@
+{
+  "depth_units": "estimated_m",
+  "points": 837291,
+  "frames": 3,
+  "tolerance": 0.08,
+  "voxel": 0,
+  "alignment": [
+    {
+      "frame": 1,
+      "tracked": 1048,
+      "inliers": 791,
+      "median_fit_px": 1.3466309761804134,
+      "inverse_scale": 1.017076970991505,
+      "inverse_shift": 0.04092108016357491
+    },
+    {
+      "frame": 2,
+      "tracked": 1027,
+      "inliers": 620,
+      "median_fit_px": 0.6810334352226812,
+      "inverse_scale": 1.0046014656787483,
+      "inverse_shift": -0.09423006810435994
+    },
+    {
+      "anchors": 16,
+      "scale_to_m": 1.815078649374224
+    }
+  ],
+  "consistency": [
+    {
+      "frame": 0,
+      "valid": 307200,
+      "kept": 267137,
+      "supported": 249561,
+      "overlap_median_absrel": 0.026774374814041307
+    },
+    {
+      "frame": 1,
+      "valid": 307200,
+      "kept": 265635,
+      "supported": 261913,
+      "overlap_median_absrel": 0.021772714664173506
+    },
+    {
+      "frame": 2,
+      "valid": 307200,
+      "kept": 304519,
+      "supported": 253383,
+      "overlap_median_absrel": 0.021924869958864716
+    }
+  ]
+}

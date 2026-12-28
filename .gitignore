@@ -8,5 +8,7 @@ artifacts/
 *.pt
 *.safetensors
 *.mp4
+!demo/*.mp4
+*.onnx
 *.zip
 .DS_Store
